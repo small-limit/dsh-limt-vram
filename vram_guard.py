@@ -10,10 +10,9 @@ Design goals:
   itself a material owner of the resource that crossed the threshold.
 * Verify the result by reading telemetry again after ``POST /free``.
 
-The script is intentionally self-contained so it can later be embedded in the
-planned DSH plugin without pip-installing anything into ComfyUI or the host
-Python.  v1.0.0 is the standalone guardian; the DSH command surface is not
-implemented yet.
+The script is intentionally self-contained: it is both the standalone guardian
+and the worker launched by the DSH plugin. No third-party Python package is
+required.
 """
 
 from __future__ import annotations
@@ -36,7 +35,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Callable, Mapping, Sequence
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __project__ = "dsh-limt vram"
 
 MiB = 1024 * 1024
@@ -765,6 +764,29 @@ def _percentage(value: str) -> float:
     return number
 
 
+def stop_requested(stop_file: str | os.PathLike[str] | None) -> bool:
+    """Return True when the launcher has placed its cooperative stop marker."""
+    return bool(stop_file) and os.path.isfile(stop_file)
+
+
+def wait_or_stop(
+    stop_file: str | os.PathLike[str] | None,
+    duration_s: float,
+    *,
+    sleeper: Callable[[float], None] = time.sleep,
+    clock: Callable[[], float] = time.monotonic,
+) -> bool:
+    """Wait for one interval in short slices, noticing a stop request promptly."""
+    deadline = clock() + max(0.0, duration_s)
+    while True:
+        if stop_requested(stop_file):
+            return True
+        remaining = deadline - clock()
+        if remaining <= 0:
+            return False
+        sleeper(min(0.25, remaining))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
@@ -794,6 +816,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cooldown", type=_nonnegative, default=30.0)
     parser.add_argument("--idle-grace", type=_nonnegative, default=2.0)
     parser.add_argument("--verify-delay", type=_nonnegative, default=1.5)
+    parser.add_argument(
+        "--stop-file",
+        default=None,
+        help="optional cooperative shutdown marker used by the DSH plugin",
+    )
     parser.add_argument("--min-comfy-vram-mb", type=_nonnegative, default=256.0)
     parser.add_argument("--min-comfy-vram-share", type=_percentage, default=10.0)
     parser.add_argument("--min-comfy-ram-mb", type=_nonnegative, default=256.0)
@@ -856,6 +883,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     guard = Guard(config, collector, api, logger)
 
     while True:
+        if stop_requested(args.stop_file):
+            logger.info("STOPPED cooperative stop marker")
+            return 0
         try:
             guard.run_cycle()
         except TelemetryError as exc:
@@ -868,7 +898,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if one_shot:
             return 0
         try:
-            time.sleep(config.interval_s)
+            if wait_or_stop(args.stop_file, config.interval_s):
+                logger.info("STOPPED cooperative stop marker")
+                return 0
         except KeyboardInterrupt:
             logger.info("STOPPED by KeyboardInterrupt")
             return 0

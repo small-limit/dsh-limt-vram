@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-limt-vram
+      name: dsh-limt-vram
+      config: {}

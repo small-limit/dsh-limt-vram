@@ -304,5 +304,38 @@ class GuardFlowTests(unittest.TestCase):
         self.assertEqual(api.free_calls, 0)
 
 
+class StopFileTests(unittest.TestCase):
+    def test_stop_file_is_optional_and_checked_without_touching_processes(self) -> None:
+        import tempfile
+        from pathlib import Path
+
+        self.assertFalse(vg.stop_requested(None))
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / "guard.stop"
+            self.assertFalse(vg.stop_requested(marker))
+            marker.write_text("", encoding="utf-8")
+            self.assertTrue(vg.stop_requested(marker))
+
+    def test_stop_file_appears_during_interval_so_loop_exits_promptly(self) -> None:
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / "guard.stop"
+            slept = []
+            now = [0.0]
+
+            def sleeper(seconds: float) -> None:
+                slept.append(seconds)
+                now[0] += seconds
+                marker.write_text("", encoding="utf-8")
+
+            self.assertTrue(
+                vg.wait_or_stop(marker, 2.0, sleeper=sleeper, clock=lambda: now[0])
+            )
+            self.assertLess(sum(slept), 2.0)
+            self.assertTrue(all(0 < step <= 0.25 for step in slept))
+
+
 if __name__ == "__main__":
     unittest.main()

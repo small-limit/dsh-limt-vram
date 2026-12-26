@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Limt VRAM Guard",
+    "description": "A visual VRAM and RAM guardian for local ComfyUI. See live usage, attribution and logs in a DSH panel; start or stop the guard, save alert thresholds, and reclaim memory safely only after confirming ComfyUI is idle. Busy generations are never interrupted and ComfyUI is never killed. The /vram commands remain available.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-limt-vram",
+  "version": "1.2.0",
+  "description": "VRAM Guard for DSH and local ComfyUI: a visual monitor and safe control panel for VRAM/RAM, plus the /vram command set.",
+  "type": "module",
+  "license": "MIT",
+  "author": "small-limit",
+  "homepage": "https://github.com/small-limit/dsh-limt-vram#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/small-limit/dsh-limt-vram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/small-limit/dsh-limt-vram/issues"
+  },
+  "icon": "./assets/icon.svg",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets/icon.svg",
+    "docs",
+    "locale",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "vram_guard.py",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/js/command.test.mjs tests/js/manager.test.mjs tests/js/api.test.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "comfyui",
+    "vram",
+    "guardian"
+  ]
+}

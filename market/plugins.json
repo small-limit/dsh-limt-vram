@@ -1,0 +1,36 @@
+{
+  "name": "本地插件",
+  "label": {
+    "zh": "本地插件",
+    "en": "Local Plugins"
+  },
+  "updated": "2026-12-26",
+  "categories": {
+    "ui": {
+      "zh": "UI 增强",
+      "en": "UI Enhancements"
+    },
+    "tools": {
+      "zh": "工具与能力",
+      "en": "Tools & Capabilities"
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-limt-vram",
+      "owner": "small-limit",
+      "url": "https://github.com/small-limit/dsh-limt-vram",
+      "category": [
+        "ui",
+        "tools"
+      ],
+      "description": {
+        "zh": "本地 ComfyUI 的可视化显存 / 内存守护，也保留 /vram 命令入口。在 DSH 面板实时查看显存与内存占用、ComfyUI 忙闲、资源归属、阈值和日志；一键启停、保存阈值并安全释放显存。清理前再次确认工作流空闲，忙碌时绝不打断生成，探测超时只告警，不结束 ComfyUI。",
+        "en": "Visual VRAM/RAM guard for local ComfyUI, with a DSH dashboard and /vram commands. Monitor GPU and system memory, ComfyUI activity, resource ownership, thresholds, and logs; start or stop protection, save limits, and reclaim memory safely when idle. Cleanup re-checks for active work, never interrupts a workflow or kills ComfyUI, and degrades to warnings on API timeouts."
+      },
+      "version": "1.2.0",
+      "tarball": "./tarballs/dsh-limt-vram-1.2.0.tgz",
+      "added": "2026-12-26"
+    }
+  ]
+}

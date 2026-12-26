@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Limt VRAM 守护",
+    "description": "本地 ComfyUI 的可视化显存/内存守护：在 DSH 面板里查看实时占用、归属与日志，一键启停、保存告警阈值，并在确认空闲后安全清理显存。忙碌时不打断生成，不结束 ComfyUI；同时保留 /vram 命令入口。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
