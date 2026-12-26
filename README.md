@@ -4,7 +4,7 @@
 
 `dsh-limt vram` 持续观察整卡显存与系统物理内存，只把**归属于 ComfyUI 的资源压力**视为可清理对象；在确认 ComfyUI 确实空闲后，优先调用它自己的原生 `POST /free` 安全卸载模型、释放缓存，并读回内存变化验证效果。它不执行 `kill`，不修剪其他进程的工作集，也不改动 PyTorch、CUDA、驱动或工作流。
 
-> **项目阶段：v1.2.0 — 独立守护脚本 + DSH 可视化守护面板 + `/vram` 命令插件。** `python vram_guard.py` 仍可独立运行；安装到 DeepSeek Harness 后，可以从会话标题栏的「显存守护」按钮或设置页打开 VRAM Guard 面板，同时保留 `/vram status|clean|threshold|start|stop|logs`。真实显存清理的四场景实战验收仍需在具体工作负载上完成，详见[当前状态](#当前状态与边界)。
+> **项目阶段：v1.2.1 — 独立守护脚本 + DSH 可视化守护面板 + `/vram` 命令插件。** `python vram_guard.py` 仍可独立运行；安装到 DeepSeek Harness 后，可以从会话标题栏的「显存守护」按钮或设置页打开 VRAM Guard 面板，同时保留 `/vram status|clean|threshold|start|stop|logs`。真实显存清理的四场景实战验收仍需在具体工作负载上完成，详见[当前状态](#当前状态与边界)。
 
 ## 为什么不是简单的“超过阈值就 kill Python”
 
@@ -90,8 +90,8 @@ Windows 上可以通过任务计划程序或其它进程管理器让 `python vra
 
 源码仓库：[github.com/small-limit/dsh-limt-vram](https://github.com/small-limit/dsh-limt-vram)。在向 `awesome-dsh-plugin` 提交的收录 PR 合入前，全球公开目录还搜不到本项目；本机已通过 **DSH Market 的私有目录（`policy.json` → `catalogs`）** 提前展示。收录条目、中英文简介和离线安装包位于 [`market/`](market/)：
 
-- 市场索引：[`market/plugins.json`](market/plugins.json)，同时提供中文与英文简介、`ui` 与 `tools` 分类、版本号 `1.2.0`。
-- 离线安装包：`market/tarballs/dsh-limt-vram-1.2.0.tgz`，由 `npm pack --pack-destination market/tarballs` 生成。
+- 市场索引：[`market/plugins.json`](market/plugins.json)，同时提供中文与英文简介、`ui` 与 `tools` 分类、版本号 `1.2.1`。
+- 离线安装包：`market/tarballs/dsh-limt-vram-1.2.1.tgz`，由 `npm pack --pack-destination market/tarballs` 生成。
 - 用户策略：`%USERPROFILE%\.dsh\dsh-market\policy.json` 将 `catalogs` 指向本仓库的 `market/plugins.json`；不关闭公共目录，也不改变安装白名单。
 
 打包升级版本后，同步修改 `market/plugins.json` 的 `version` 与 `tarball` 文件名即可。要让其他用户在全球市场的默认“发现”页搜到，还需要按 dsh-market 的说明向 `awesome-dsh-plugin` 提交 PR；本地目录不会上传或公开项目。
@@ -203,7 +203,7 @@ GitHub Actions 在 Windows 上运行 Python 守护单测，见 [.github/workflow
 - ✅ **单元测试**：19 项 Python + 13 项 JS 通过。
 - ✅ **本机 dry-run**：默认阈值下成功采样；强制低阈值下成功打印 `would POST` 且没有发送请求；ComfyUI 进程保持存活。
 - ⏳ **四类真实负载验证**：生成中显存飙升不打断、空闲后真实清理下降、持续 `running` 只等待、API 超时不死循环——需要在真实工作流上逐场景留存日志，尚未宣称全部通过。
-- ✅ **DSH 插件界面与命令层**：已封装为 `dsh-limt-vram` 1.2.0 插件，提供侧栏/设置页 VRAM Guard 面板和 `/vram status|clean|threshold|start|stop|logs`；DSH 只做展示与控制，清理逻辑仍在独立 Python 守护中。
+- ✅ **DSH 插件界面与命令层**：已封装为 `dsh-limt-vram` 1.2.1 插件，提供侧栏/设置页 VRAM Guard 面板和 `/vram status|clean|threshold|start|stop|logs`；DSH 只做展示与控制，清理逻辑仍在独立 Python 守护中。
 
 ## 贡献
 

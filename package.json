@@ -1,6 +1,6 @@
 {
   "name": "dsh-limt-vram",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "VRAM Guard for DSH and local ComfyUI: a visual monitor and safe control panel for VRAM/RAM, plus the /vram command set.",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/js/command.test.mjs tests/js/manager.test.mjs tests/js/api.test.mjs"
+    "test": "node --test tests/js/command.test.mjs tests/js/manager.test.mjs tests/js/api.test.mjs tests/js/client.test.mjs"
   },
   "dsh": {
     "manifestVersion": 1,

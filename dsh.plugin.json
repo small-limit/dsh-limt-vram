@@ -1,6 +1,6 @@
 {
   "name": "dsh-limt-vram",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Visual VRAM/RAM guard for DSH and local ComfyUI, with safe idle-only cleanup, dashboard, and /vram commands.",
   "entry": {
     "name": "dsh-limt-vram",
